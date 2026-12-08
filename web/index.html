@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Active Directory 360</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+  <button id="navToggle" class="btn ghost icon" type="button" aria-controls="sidenav" aria-expanded="true" title="Hide the left pane ( [ )">☰</button>
+  <div class="brand">
+    <img src="/static/icon.svg" alt="" width="26" height="26">
+    <div>
+      <div class="name">Active Directory 360</div>
+      <div class="sub" id="sub">Loading…</div>
+    </div>
+  </div>
+  <nav id="favbar" class="favbar" aria-label="Favorites"></nav>
+  <div class="actions">
+    <span id="freshness" class="freshness"></span>
+    <button id="refresh" class="btn" type="button">Refresh now</button>
+    <button id="theme" class="btn ghost icon" type="button" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+<div class="shell">
+  <aside id="sidenav" class="sidenav" aria-label="Pages">
+    <div class="navgroup" id="navFavs"></div>
+    <div id="navPages"></div>
+  </aside>
+  <div class="content">
+    <main id="view" aria-live="polite"></main>
+    <footer class="foot">Read-only collectors. Nothing here writes to Active Directory, Entra Connect or Entra ID.</footer>
+  </div>
+</div>
+<script src="/static/newhire.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

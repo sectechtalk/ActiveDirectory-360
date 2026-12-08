@@ -1,0 +1,309 @@
+# Display names and short explanations for security settings (GptTmpl.inf), bundled with ad360.
+# Admin template settings get their explain text from the Central Store ADMX/ADML instead.
+# Layout: <source>: <section>: <setting name>: { displayName, explain }
+secedit:
+  'System Access':
+    'MinimumPasswordAge':
+      displayName: 'Minimum password age'
+      explain: 'Days a password must be used before the user can change it. 0 allows immediate changes. Domain accounts take this only from a GPO linked at the domain.'
+    'MaximumPasswordAge':
+      displayName: 'Maximum password age'
+      explain: 'Days before a password expires. 0 or -1 means passwords never expire. Domain accounts take this only from a GPO linked at the domain.'
+    'MinimumPasswordLength':
+      displayName: 'Minimum password length'
+      explain: 'Fewest characters a password may have. 0 means no password is required. Domain accounts take this only from a GPO linked at the domain.'
+    'PasswordComplexity':
+      displayName: 'Password must meet complexity requirements'
+      explain: '1 = passwords need three of: upper case, lower case, digits, symbols, and must not contain the account name. 0 = off.'
+    'PasswordHistorySize':
+      displayName: 'Enforce password history'
+      explain: 'How many previous passwords are remembered and cannot be reused.'
+    'ClearTextPassword':
+      displayName: 'Store passwords using reversible encryption'
+      explain: '1 stores passwords in a form that can be decrypted. Keep it 0.'
+    'LockoutBadCount':
+      displayName: 'Account lockout threshold'
+      explain: 'Failed sign-ins before the account is locked. 0 = never lock.'
+    'ResetLockoutCount':
+      displayName: 'Reset account lockout counter after'
+      explain: 'Minutes after a failed sign-in before the failed count resets to 0.'
+    'LockoutDuration':
+      displayName: 'Account lockout duration'
+      explain: 'Minutes a locked account stays locked. -1 = until an administrator unlocks it.'
+    'RelaxMinimumPasswordLengthLimits':
+      displayName: 'Relax minimum password length limits'
+      explain: '1 allows a minimum password length above 14.'
+    'LSAAnonymousNameLookup':
+      displayName: 'Network access: Allow anonymous SID/Name translation'
+      explain: '1 lets anonymous users translate SIDs to names. Keep it 0.'
+    'EnableAdminAccount':
+      displayName: 'Accounts: Administrator account status'
+      explain: '1 = the built-in Administrator account is enabled.'
+    'EnableGuestAccount':
+      displayName: 'Accounts: Guest account status'
+      explain: '1 = the Guest account is enabled. Keep it 0.'
+    'NewAdministratorName':
+      displayName: 'Accounts: Rename administrator account'
+      explain: 'New name for the built-in Administrator account.'
+    'NewGuestName':
+      displayName: 'Accounts: Rename guest account'
+      explain: 'New name for the Guest account.'
+    'ForceLogoffWhenHourExpire':
+      displayName: 'Network security: Force logoff when logon hours expire'
+      explain: '1 disconnects SMB sessions when the user''s logon hours end.'
+  'Kerberos Policy':
+    'MaxTicketAge':
+      displayName: 'Maximum lifetime for user ticket'
+      explain: 'Hours a TGT is valid (default 10). Read only from GPOs linked at the domain.'
+    'MaxRenewAge':
+      displayName: 'Maximum lifetime for user ticket renewal'
+      explain: 'Days a TGT can be renewed (default 7).'
+    'MaxServiceAge':
+      displayName: 'Maximum lifetime for service ticket'
+      explain: 'Minutes a service ticket is valid (default 600).'
+    'MaxClockSkew':
+      displayName: 'Maximum tolerance for computer clock synchronization'
+      explain: 'Minutes of clock difference Kerberos accepts (default 5).'
+    'TicketValidateClient':
+      displayName: 'Enforce user logon restrictions'
+      explain: '1 = the KDC checks the user''s logon rights for every service ticket request.'
+  'Event Audit':
+    'AuditAccountLogon':
+      displayName: 'Audit account logon events'
+      explain: 'Credential validation on the machine that holds the account (DCs for domain accounts). 0 none, 1 success, 2 failure, 3 both.'
+    'AuditAccountManage':
+      displayName: 'Audit account management'
+      explain: 'User, group and computer account changes. 0 none, 1 success, 2 failure, 3 both.'
+    'AuditDSAccess':
+      displayName: 'Audit directory service access'
+      explain: 'Access to AD objects that have an audit entry (SACL). 0 none, 1 success, 2 failure, 3 both.'
+    'AuditLogonEvents':
+      displayName: 'Audit logon events'
+      explain: 'Sign-ins and sign-outs on this machine. 0 none, 1 success, 2 failure, 3 both.'
+    'AuditObjectAccess':
+      displayName: 'Audit object access'
+      explain: 'Access to files, registry keys and other objects that have a SACL. 0 none, 1 success, 2 failure, 3 both.'
+    'AuditPolicyChange':
+      displayName: 'Audit policy change'
+      explain: 'Changes to audit, trust and user rights policy. 0 none, 1 success, 2 failure, 3 both.'
+    'AuditPrivilegeUse':
+      displayName: 'Audit privilege use'
+      explain: 'Use of user rights. 0 none, 1 success, 2 failure, 3 both.'
+    'AuditProcessTracking':
+      displayName: 'Audit process tracking'
+      explain: 'Process start and end and similar events. 0 none, 1 success, 2 failure, 3 both.'
+    'AuditSystemEvents':
+      displayName: 'Audit system events'
+      explain: 'Startup, shutdown and security-log events. 0 none, 1 success, 2 failure, 3 both.'
+  'Privilege Rights':
+    'SeNetworkLogonRight':
+      displayName: 'Access this computer from the network'
+      explain: ''
+    'SeDenyNetworkLogonRight':
+      displayName: 'Deny access to this computer from the network'
+      explain: ''
+    'SeInteractiveLogonRight':
+      displayName: 'Allow log on locally'
+      explain: ''
+    'SeDenyInteractiveLogonRight':
+      displayName: 'Deny log on locally'
+      explain: ''
+    'SeRemoteInteractiveLogonRight':
+      displayName: 'Allow log on through Remote Desktop Services'
+      explain: ''
+    'SeDenyRemoteInteractiveLogonRight':
+      displayName: 'Deny log on through Remote Desktop Services'
+      explain: ''
+    'SeBatchLogonRight':
+      displayName: 'Log on as a batch job'
+      explain: ''
+    'SeDenyBatchLogonRight':
+      displayName: 'Deny log on as a batch job'
+      explain: ''
+    'SeServiceLogonRight':
+      displayName: 'Log on as a service'
+      explain: ''
+    'SeDenyServiceLogonRight':
+      displayName: 'Deny log on as a service'
+      explain: ''
+    'SeBackupPrivilege':
+      displayName: 'Back up files and directories'
+      explain: 'Reads any file regardless of its permissions.'
+    'SeRestorePrivilege':
+      displayName: 'Restore files and directories'
+      explain: 'Writes any file regardless of its permissions.'
+    'SeDebugPrivilege':
+      displayName: 'Debug programs'
+      explain: 'Opens any process, including LSASS. Keep to Administrators or nobody.'
+    'SeTakeOwnershipPrivilege':
+      displayName: 'Take ownership of files or other objects'
+      explain: ''
+    'SeSecurityPrivilege':
+      displayName: 'Manage auditing and security log'
+      explain: 'Reads and clears the Security log and edits SACLs.'
+    'SeShutdownPrivilege':
+      displayName: 'Shut down the system'
+      explain: ''
+    'SeRemoteShutdownPrivilege':
+      displayName: 'Force shutdown from a remote system'
+      explain: ''
+    'SeSystemtimePrivilege':
+      displayName: 'Change the system time'
+      explain: ''
+    'SeTimeZonePrivilege':
+      displayName: 'Change the time zone'
+      explain: ''
+    'SeLoadDriverPrivilege':
+      displayName: 'Load and unload device drivers'
+      explain: ''
+    'SeMachineAccountPrivilege':
+      displayName: 'Add workstations to domain'
+      explain: 'Read from the Default Domain Controllers Policy; works with ms-DS-MachineAccountQuota.'
+    'SeEnableDelegationPrivilege':
+      displayName: 'Enable computer and user accounts to be trusted for delegation'
+      explain: ''
+    'SeImpersonatePrivilege':
+      displayName: 'Impersonate a client after authentication'
+      explain: ''
+    'SeAssignPrimaryTokenPrivilege':
+      displayName: 'Replace a process level token'
+      explain: ''
+    'SeIncreaseQuotaPrivilege':
+      displayName: 'Adjust memory quotas for a process'
+      explain: ''
+    'SeChangeNotifyPrivilege':
+      displayName: 'Bypass traverse checking'
+      explain: ''
+    'SeCreateGlobalPrivilege':
+      displayName: 'Create global objects'
+      explain: ''
+    'SeCreatePagefilePrivilege':
+      displayName: 'Create a pagefile'
+      explain: ''
+    'SeCreatePermanentPrivilege':
+      displayName: 'Create permanent shared objects'
+      explain: ''
+    'SeCreateSymbolicLinkPrivilege':
+      displayName: 'Create symbolic links'
+      explain: ''
+    'SeCreateTokenPrivilege':
+      displayName: 'Create a token object'
+      explain: ''
+    'SeIncreaseBasePriorityPrivilege':
+      displayName: 'Increase scheduling priority'
+      explain: ''
+    'SeIncreaseWorkingSetPrivilege':
+      displayName: 'Increase a process working set'
+      explain: ''
+    'SeLockMemoryPrivilege':
+      displayName: 'Lock pages in memory'
+      explain: ''
+    'SeManageVolumePrivilege':
+      displayName: 'Perform volume maintenance tasks'
+      explain: ''
+    'SeProfileSingleProcessPrivilege':
+      displayName: 'Profile single process'
+      explain: ''
+    'SeSystemProfilePrivilege':
+      displayName: 'Profile system performance'
+      explain: ''
+    'SeSystemEnvironmentPrivilege':
+      displayName: 'Modify firmware environment values'
+      explain: ''
+    'SeAuditPrivilege':
+      displayName: 'Generate security audits'
+      explain: ''
+    'SeTcbPrivilege':
+      displayName: 'Act as part of the operating system'
+      explain: ''
+    'SeTrustedCredManAccessPrivilege':
+      displayName: 'Access Credential Manager as a trusted caller'
+      explain: ''
+    'SeRelabelPrivilege':
+      displayName: 'Modify an object label'
+      explain: ''
+    'SeSyncAgentPrivilege':
+      displayName: 'Synchronize directory service data'
+      explain: ''
+    'SeUndockPrivilege':
+      displayName: 'Remove computer from docking station'
+      explain: ''
+    'SeDelegateSessionUserImpersonatePrivilege':
+      displayName: 'Obtain an impersonation token for another user in the same session'
+      explain: ''
+  'Registry Values':
+    'MACHINE\System\CurrentControlSet\Control\Lsa\LmCompatibilityLevel':
+      displayName: 'Network security: LAN Manager authentication level'
+      explain: '5 = send NTLMv2 only, refuse LM and NTLM. The hardening target.'
+    'MACHINE\System\CurrentControlSet\Control\Lsa\NoLMHash':
+      displayName: 'Network security: Do not store LAN Manager hash value on next password change'
+      explain: '1 = no LM hash is stored.'
+    'MACHINE\System\CurrentControlSet\Control\Lsa\RestrictAnonymous':
+      displayName: 'Network access: Do not allow anonymous enumeration of SAM accounts and shares'
+      explain: ''
+    'MACHINE\System\CurrentControlSet\Control\Lsa\RestrictAnonymousSAM':
+      displayName: 'Network access: Do not allow anonymous enumeration of SAM accounts'
+      explain: ''
+    'MACHINE\System\CurrentControlSet\Control\Lsa\EveryoneIncludesAnonymous':
+      displayName: 'Network access: Let Everyone permissions apply to anonymous users'
+      explain: ''
+    'MACHINE\System\CurrentControlSet\Control\Lsa\LimitBlankPasswordUse':
+      displayName: 'Accounts: Limit local account use of blank passwords to console logon only'
+      explain: ''
+    'MACHINE\System\CurrentControlSet\Control\Lsa\SCENoApplyLegacyAuditPolicy':
+      displayName: 'Audit: Force audit policy subcategory settings to override audit policy category settings'
+      explain: '1 = Advanced Audit Policy wins over the nine legacy categories.'
+    'MACHINE\System\CurrentControlSet\Control\Lsa\CrashOnAuditFail':
+      displayName: 'Audit: Shut down system immediately if unable to log security audits'
+      explain: ''
+    'MACHINE\System\CurrentControlSet\Control\Lsa\MSV1_0\NTLMMinClientSec':
+      displayName: 'Network security: Minimum session security for NTLM SSP based clients'
+      explain: '537395200 = require NTLMv2 session security and 128-bit encryption.'
+    'MACHINE\System\CurrentControlSet\Control\Lsa\MSV1_0\NTLMMinServerSec':
+      displayName: 'Network security: Minimum session security for NTLM SSP based servers'
+      explain: '537395200 = require NTLMv2 session security and 128-bit encryption.'
+    'MACHINE\System\CurrentControlSet\Services\LanManServer\Parameters\RequireSecuritySignature':
+      displayName: 'Microsoft network server: Digitally sign communications (always)'
+      explain: '1 = SMB server requires signing.'
+    'MACHINE\System\CurrentControlSet\Services\LanManServer\Parameters\EnableSecuritySignature':
+      displayName: 'Microsoft network server: Digitally sign communications (if client agrees)'
+      explain: ''
+    'MACHINE\System\CurrentControlSet\Services\LanmanWorkstation\Parameters\RequireSecuritySignature':
+      displayName: 'Microsoft network client: Digitally sign communications (always)'
+      explain: '1 = SMB client requires signing.'
+    'MACHINE\System\CurrentControlSet\Services\LanmanWorkstation\Parameters\EnablePlainTextPassword':
+      displayName: 'Microsoft network client: Send unencrypted password to third-party SMB servers'
+      explain: 'Keep it 0.'
+    'MACHINE\System\CurrentControlSet\Services\NTDS\Parameters\LDAPServerIntegrity':
+      displayName: 'Domain controller: LDAP server signing requirements'
+      explain: '2 = require signing.'
+    'MACHINE\System\CurrentControlSet\Services\NTDS\Parameters\LdapEnforceChannelBinding':
+      displayName: 'Domain controller: LDAP server channel binding token requirements'
+      explain: '2 = always.'
+    'MACHINE\System\CurrentControlSet\Services\LDAP\LDAPClientIntegrity':
+      displayName: 'Network security: LDAP client signing requirements'
+      explain: '1 = negotiate signing, 2 = require signing.'
+    'MACHINE\System\CurrentControlSet\Services\Netlogon\Parameters\RequireSignOrSeal':
+      displayName: 'Domain member: Digitally encrypt or sign secure channel data (always)'
+      explain: ''
+    'MACHINE\System\CurrentControlSet\Services\Netlogon\Parameters\RequireStrongKey':
+      displayName: 'Domain member: Require strong session key'
+      explain: ''
+    'MACHINE\System\CurrentControlSet\Services\Netlogon\Parameters\RefusePasswordChange':
+      displayName: 'Domain controller: Refuse machine account password changes'
+      explain: 'Keep it 0.'
+    'MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\System\EnableLUA':
+      displayName: 'User Account Control: Run all administrators in Admin Approval Mode'
+      explain: ''
+    'MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPromptBehaviorAdmin':
+      displayName: 'User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode'
+      explain: ''
+    'MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\System\FilterAdministratorToken':
+      displayName: 'User Account Control: Admin Approval Mode for the Built-in Administrator account'
+      explain: ''
+    'MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters\SupportedEncryptionTypes':
+      displayName: 'Network security: Configure encryption types allowed for Kerberos'
+      explain: '2147483640 = AES128, AES256 and future types; 24 = AES only.'
+    'MACHINE\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\CachedLogonsCount':
+      displayName: 'Interactive logon: Number of previous logons to cache'
+      explain: ''

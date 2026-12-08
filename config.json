@@ -1,0 +1,38 @@
+{
+  "port": 8360,
+  "listen": "network",
+  "allowedGroups": [ "CONTOSO\\Domain Admins" ],
+  "refreshSeconds": 60,
+  "domain": "contoso.example",
+  "tenantId": "",
+  "connectSync": {
+    "adConnectorName": "contoso.example",
+    "aadConnectorName": "contoso.onmicrosoft.com - AAD",
+    "overdueGraceMinutes": 10
+  },
+  "hardening": {
+    "refreshMinutes": 15,
+    "probeMembers": true,
+    "eventDays": 7
+  },
+  "gpo": {
+    "enabled": true,
+    "server": "",
+    "credentialFile": "",
+    "watch": true,
+    "historyPath": "data\\gpo-history",
+    "historyRemote": "",
+    "fullResyncHours": 24,
+    "safetyPollMinutes": 15,
+    "debounceSeconds": 10,
+    "readSecurityLog": true,
+    "writeEffective": true,
+    "culture": "en-US"
+  },
+  "cloudSync": {
+    "graphMode": "delegated",
+    "clientId": "",
+    "certificateThumbprint": "",
+    "assumedScopeContainers": [ "OU=EntraSync,DC=contoso,DC=example" ]
+  }
+}

@@ -1,0 +1,12 @@
+# Scan output from the lab (AD, sync and hardening data)
+data/
+*.tmp
+*.log
+logs/
+# Local secrets / overrides
+*.local.json
+config.local.json
+*.pfx
+*.pem
+*.key
+.env
