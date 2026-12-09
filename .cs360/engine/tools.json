@@ -1,0 +1,41 @@
+{
+  "comment": "Every tool runs as its own official container, pinned by digest. Update a pin in a PR: change tag and digest together. Never Trivy (its images and actions were compromised in March 2026).",
+  "tools": {
+    "gitleaks": {
+      "what": "Secrets in every file of the whole git history",
+      "image": "docker.io/zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f",
+      "network": "none"
+    },
+    "osv-scanner": {
+      "what": "Known-vulnerable packages in lockfiles (OSV.dev)",
+      "image": "ghcr.io/google/osv-scanner:v2.7.1@sha256:a70ffffc2bfd33482953e5d6b64c6fcdb30239717a07b0f0d3ab2859ce3e4cde",
+      "network": "bridge"
+    },
+    "semgrep": {
+      "what": "Code bugs and insecure patterns (Semgrep Community Edition, public registry rules, no account, metrics off)",
+      "image": "docker.io/semgrep/semgrep:1.188.0@sha256:6b9720fe4840fd9469f9189ce61a8cfa5ff6200c786e7ef5a822c3ec58f880c8",
+      "network": "bridge",
+      "configs": ["p/default"]
+    },
+    "zizmor": {
+      "what": "GitHub workflow security (offline audits only, no token)",
+      "image": "ghcr.io/zizmorcore/zizmor:1.33.1@sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516",
+      "network": "none"
+    },
+    "syft": {
+      "what": "SBOM (CycloneDX) of the built container image",
+      "image": "docker.io/anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a",
+      "network": "none"
+    },
+    "grype": {
+      "what": "Known vulnerabilities in the image SBOM",
+      "image": "docker.io/anchore/grype:v0.122.1@sha256:661583704a253c0448ed63998b5ea2cd9d5a76ee71eedc4aed439b8ce3e93a1c",
+      "network": "bridge"
+    },
+    "zap": {
+      "what": "ZAP baseline (passive) scan of the running app, on a network with no Internet",
+      "image": "docker.io/zaproxy/zap-stable:2.17.1@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+      "network": "app"
+    }
+  }
+}

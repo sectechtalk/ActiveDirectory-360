@@ -4,7 +4,7 @@
 #     integers, true/false, ~ for null, [] and {} for empty collections).
 # Strings are always quoted, so values such as 'yes', '0012' or 'S-1-5-32-544' round-trip unchanged.
 # Strings that hold a line break or a control character are double-quoted with \n, \r, \t, \\ and \" escapes.
-# The per-setting entries use the same keys as the ADMIN01 baseline files (source, path, name, value, type),
+# The per-setting entries use the same keys as the baseline files (source, path, name, value, type),
 # so a baseline YAML and a GPO settings YAML can be compared line for line.
 
 Set-StrictMode -Off

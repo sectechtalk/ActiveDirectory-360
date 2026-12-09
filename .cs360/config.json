@@ -1,0 +1,4 @@
+{
+  "comment": "CodeScanner 360 settings. See CodeScanner 360 docs/CONFIG.md. No Dockerfile, so no image or ZAP scans.",
+  "image": null
+}

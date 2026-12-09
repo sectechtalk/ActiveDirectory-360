@@ -3,7 +3,7 @@
   Preview, apply or roll back AD hardening items, one item at a time. Read-only unless you add -Apply or -Rollback.
 
 .DESCRIPTION
-  Each item comes from hardening\HardeningChecks.ps1 (the same checks hm360 runs). Without -Apply/-Rollback
+  Each item comes from hardening\HardeningChecks.ps1 (the same checks HeatMap 360 runs). Without -Apply/-Rollback
   this only shows the current state, the target, what would change, the impact and the readiness evidence.
 
   -Apply asks for confirmation (once per item), refuses items whose readiness is "blocked" unless you add
@@ -25,7 +25,7 @@
 .EXAMPLE
   .\Invoke-Ad360Hardening.ps1 -Id spooler-dc -Apply
 .EXAMPLE
-  .\Invoke-Ad360Hardening.ps1 -Id protected-users -Apply -Targets adm-jdoe
+  .\Invoke-Ad360Hardening.ps1 -Id protected-users -Apply -Targets adm-alex
 .EXAMPLE
   .\Invoke-Ad360Hardening.ps1 -Id spooler-dc -Rollback
 .EXAMPLE

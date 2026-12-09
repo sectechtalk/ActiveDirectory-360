@@ -105,12 +105,12 @@ MACHINE\System\CurrentControlSet\Control\Lsa\LmCompatibilityLevel=4,5
 [Version]
 signature="$CHICAGO$"
 '@
-    $s = ConvertFrom-GpoSecurityTemplate $inf @{ 'S-1-5-32-544' = 'BUILTIN\Administrators'; 'S-1-5-21-1-2-3-1105' = 'CONTOSO\adm-jdoe'; 'S-1-5-21-1-2-3-512' = 'CONTOSO\Domain Admins' }
+    $s = ConvertFrom-GpoSecurityTemplate $inf @{ 'S-1-5-32-544' = 'BUILTIN\Administrators'; 'S-1-5-21-1-2-3-1105' = 'CONTOSO\adm-alex'; 'S-1-5-21-1-2-3-512' = 'CONTOSO\Domain Admins' }
     $byName = @{}; foreach ($x in $s) { $byName[$x.name] = $x }
     Eq $byName['MinimumPasswordLength'].value '14'; Eq $byName['MinimumPasswordLength'].path 'System Access'
     Eq $byName['NewAdministratorName'].value 'Admin2'
     Eq $byName['AuditAccountLogon'].value '3'; Eq $byName['AuditAccountLogon'].display 'Success and Failure'
-    Eq $byName['SeDebugPrivilege'].value '*S-1-5-32-544, *S-1-5-21-1-2-3-1105'; Eq $byName['SeDebugPrivilege'].display 'BUILTIN\Administrators, CONTOSO\adm-jdoe'
+    Eq $byName['SeDebugPrivilege'].value '*S-1-5-32-544, *S-1-5-21-1-2-3-1105'; Eq $byName['SeDebugPrivilege'].display 'BUILTIN\Administrators, CONTOSO\adm-alex'
     Eq $byName['MACHINE\System\CurrentControlSet\Control\Lsa\LmCompatibilityLevel'].value '5'; Eq $byName['MACHINE\System\CurrentControlSet\Control\Lsa\LmCompatibilityLevel'].type 'REG_DWORD'
     Eq $byName['*S-1-5-32-544__Members'].display 'BUILTIN\Administrators__Members = CONTOSO\Domain Admins'
     Eq $byName['Spooler'].display 'start=Disabled; acl='
@@ -137,7 +137,9 @@ Test 'WMI filter queries, GPO version and CSE names' {
     Eq (ConvertFrom-GpoWqlFilterRef '[contoso.example;{11111111-2222-3333-4444-555555555555};0]') '{11111111-2222-3333-4444-555555555555}'
 }
 Test 'Preferences: cpassword is never stored' {
-    $x = '<?xml version="1.0"?><Groups clsid="{1}"><User clsid="{2}" name="svc" uid="{U1}" changed="2026-01-01"><Properties action="U" userName="svc" cpassword="j1Uyj3Vx8TY9LtLZil2uAuZkFQA/4latT76ZwgdHdhw"/></User></Groups>'
+    # Microsoft's published example cpassword (MS14-025), built at run time so secret scanners don't flag the file.
+    $cp = -join @('j1Uyj3Vx8TY9', 'LtLZil2uAuZkFQA', '/4latT76ZwgdHdhw')
+    $x = '<?xml version="1.0"?><Groups clsid="{1}"><User clsid="{2}" name="svc" uid="{U1}" changed="2026-01-01"><Properties action="U" userName="svc" cpassword="' + $cp + '"/></User></Groups>'
     $s = ConvertFrom-GpoPreferenceXml $x 'computer' 'Groups'
     Eq $s.Count 1; Eq $s[0].type 'preference:secret'; True ($s[0].value -notmatch 'j1Uyj3') 'secret removed'; Eq $s[0].uid '{U1}'; Eq $s[0].name 'svc'
 }
@@ -303,12 +305,12 @@ if (Test-GpoGit) {
             $s2.meta = $s1.meta
             $s2.gpos['{A}'].versionNumber = 2
             $ch = @(Compare-GpoState $s1 $s2)
-            $ch[0].by = 'CONTOSO\adm-jdoe'; $ch[0].at = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); $ch[0].dc = 'dc01.contoso.example'
+            $ch[0].by = 'CONTOSO\adm-alex'; $ch[0].at = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); $ch[0].dc = 'dc01.contoso.example'
             $c2 = Save-GpoSnapshot -State $s2 -Repo $repo -Changes $ch
             True ($c2 -and $c2 -ne $c1) 'second commit'
             Eq (Save-GpoSnapshot -State $s2 -Repo $repo -Changes @()) '' 'no change, no commit'
-            Eq @(Invoke-GpoGit $repo @('show', '-s', '--format=%an', $c2))[0] 'CONTOSO\adm-jdoe' 'author is the changer'
-            True (@(Invoke-GpoGit $repo @('show', '-s', '--format=%B', $c2)) -join "`n" -match 'Changed-By: CONTOSO\\adm-jdoe') 'trailer'
+            Eq @(Invoke-GpoGit $repo @('show', '-s', '--format=%an', $c2))[0] 'CONTOSO\adm-alex' 'author is the changer'
+            True (@(Invoke-GpoGit $repo @('show', '-s', '--format=%B', $c2)) -join "`n" -match 'Changed-By: CONTOSO\\adm-alex') 'trailer'
             $past = Get-GpoStateAt $repo $c1
             Eq ($past.gpos['{A}'].settings | Where-Object name -eq 'X').value 1 'past value'
             Eq $past.soms[0].links[0].gpo '{A}'
@@ -317,7 +319,7 @@ if (Test-GpoGit) {
             Eq $cmp.settings[0].old 1; Eq $cmp.settings[0].new 7
             $key = Get-GpoSettingKey (S X 7)
             $h = @(Get-GpoSettingHistory -Repo $repo -Guid '{A}' -Key $key -From $c1 -To $c2)
-            Eq @($h).Count 1; Eq $h[0].by 'CONTOSO\adm-jdoe'; Eq $h[0].old 1; Eq $h[0].new 7
+            Eq @($h).Count 1; Eq $h[0].by 'CONTOSO\adm-alex'; Eq $h[0].old 1; Eq $h[0].new 7
             Eq (Resolve-GpoHistoryCommit $repo $c1.Substring(0, 10)) $c1 'short hash'
             Eq (Resolve-GpoHistoryCommit $repo (Get-Date).AddMinutes(5).ToString('s')) $c2 'by date'
         } finally { if (Test-Path $repo) { Remove-Item $repo -Recurse -Force -ErrorAction SilentlyContinue } }

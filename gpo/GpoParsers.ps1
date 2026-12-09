@@ -1,5 +1,5 @@
 # Pure parsers for the files and attributes that make up a GPO. Nothing here touches the network.
-# Every setting comes out as one entry with the same keys as the ADMIN01 baseline YAML:
+# Every setting comes out as one entry with the same keys as the baseline YAML:
 #   scope (computer|user), source, path, name, value, type   (+ display, when a friendlier value exists)
 
 Set-StrictMode -Off

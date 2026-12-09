@@ -1,0 +1,41 @@
+# CodeScanner 360 (cs360): security scan of this repo before anything is exported to its public copy.
+# Written by CodeScanner 360's installer (tools/install.mjs); change it there and re-install, not here.
+# Runs gitleaks (whole history), OSV-Scanner, Semgrep, zizmor, and for repos with a Dockerfile Syft + Grype on the
+# built image and a ZAP baseline scan of the running app. Each tool is its own container pinned by digest
+# (.cs360/engine/tools.json). The job is the required "cs360" check; the export script refuses a commit without it.
+# $0: no paid minutes, free tools only.
+name: cs360
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '41 13 * * 1'
+  workflow_dispatch:
+concurrency:
+  group: cs360-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  cs360:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: CodeScanner 360
+        run: node .cs360/engine/cs360.mjs scan --out "$RUNNER_TEMP/cs360"
+      - name: Keep the report and SBOM
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cs360-report
+          path: ${{ runner.temp }}/cs360
+          retention-days: 30
+          if-no-files-found: ignore

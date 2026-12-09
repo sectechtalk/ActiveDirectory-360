@@ -10,20 +10,20 @@
 .EXAMPLE
   .\Invoke-Ad360Gpo.ps1 -Sync                             # changes since the checkpoint (-Full for a full pull)
 .EXAMPLE
-  .\Invoke-Ad360Gpo.ps1 -Sync -Server 192.0.2.22 -Credential (Get-Credential CONTOSO\Administrator)   # from outside the domain
+  .\Invoke-Ad360Gpo.ps1 -Sync -Server 192.0.2.10 -Credential (Get-Credential CONTOSO\Administrator)   # from outside the domain
 .EXAMPLE
   .\Invoke-Ad360Gpo.ps1 -Show -Gpo 'Default Domain Policy'
 .EXAMPLE
   .\Invoke-Ad360Gpo.ps1 -Precedence -Target 'OU=Servers,DC=contoso,DC=example'
-  .\Invoke-Ad360Gpo.ps1 -Precedence -Target APP01 -Setting LmCompatibilityLevel
-  .\Invoke-Ad360Gpo.ps1 -Precedence -Target adm-jdoe -Scope user -Loopback APP01
+  .\Invoke-Ad360Gpo.ps1 -Precedence -Target SYNC01 -Setting LmCompatibilityLevel
+  .\Invoke-Ad360Gpo.ps1 -Precedence -Target adm-alex -Scope user -Loopback SYNC01
 .EXAMPLE
   .\Invoke-Ad360Gpo.ps1 -Diff -At '2026-12-01'                                     # every GPO, link and filter change since then
   .\Invoke-Ad360Gpo.ps1 -Diff -At '2026-12-01' -Target 'OU=Servers,DC=contoso,DC=example' # effective result then vs. now, per setting, with who/when
 .EXAMPLE
   .\Invoke-Ad360Gpo.ps1 -History -Gpo 'Default Domain Policy' -Setting MinimumPasswordLength
 .EXAMPLE
-  .\Invoke-Ad360Gpo.ps1 -Rsop -Computer APP01           # what the machine really applied vs. ad360's calculation
+  .\Invoke-Ad360Gpo.ps1 -Rsop -Computer SYNC01           # what the machine really applied vs. ad360's calculation
 #>
 [CmdletBinding(DefaultParameterSetName = 'Status')]
 param(

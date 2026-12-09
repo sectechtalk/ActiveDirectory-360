@@ -537,9 +537,12 @@ function Invoke-AdhStep {
             if ($fail.Count) { throw "Replication failures exist ($($fail.Count)); fix replication before resetting krbtgt." }
             $chars = [char[]]'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*-_=+'
             $rng = [Security.Cryptography.RandomNumberGenerator]::Create(); $b = New-Object byte[] 64; $rng.GetBytes($b)
-            $pw = -join ($b | ForEach-Object { $chars[$_ % $chars.Length] })
-            Set-ADAccountPassword -Identity $p.dn -Reset -NewPassword (ConvertTo-SecureString $pw -AsPlainText -Force) -Server $srv
-            $pw = $null; $null
+            # Built straight into a SecureString, so the new password never exists as a plain string.
+            $pw = New-Object Security.SecureString
+            foreach ($x in $b) { $pw.AppendChar($chars[$x % $chars.Length]) }
+            $pw.MakeReadOnly(); [Array]::Clear($b, 0, $b.Length)
+            Set-ADAccountPassword -Identity $p.dn -Reset -NewPassword $pw -Server $srv
+            $pw.Dispose(); $pw = $null; $null
         }
         # Update-LapsADSchema has no -Server: on a machine outside the domain run it from a domain-joined admin box instead.
         'laps-schema' { Import-Module LAPS -Verbose:$false; Update-LapsADSchema -Confirm:$false; $null }

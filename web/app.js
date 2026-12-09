@@ -13,6 +13,7 @@
     { tab: 'ad', label: 'AD layout', ico: '▤', data: 'ad-layout', group: 'Directory' },
     { tab: 'hardening', label: 'Hardening', ico: '⛨', data: 'hardening', group: 'Directory' },
     { tab: 'pqc', label: 'PQC readiness', ico: '⚛', data: 'pqc', group: 'Directory' },
+    { tab: 'gpo', label: 'GPO baseline', ico: '▦', group: 'Directory' },
     { tab: 'connect', label: 'Connect Sync', ico: '⇄', data: 'connect-sync', group: 'Sync' },
     { tab: 'cloud', label: 'Cloud Sync', ico: '☁', data: 'cloud-sync', group: 'Sync' },
     { tab: 'overlap', label: 'Scope overlap', ico: '◑', data: 'overlap', group: 'Sync' },
@@ -20,7 +21,7 @@
     { tab: 'rules', label: 'Sync rules', ico: '⚙', group: 'Sync' },
     { tab: 'compare', label: 'Sync comparison', ico: '⚖', group: 'Sync' },
   ];
-  // Reference table, kept word for word.
+  // Reference table supplied by the owner (2026-12-03), kept word for word.
   const SYNC_COMPARISON = [
     ['Where it runs', 'A full sync engine on your server (with SQL)', 'A lightweight agent; config and engine run in Entra'],
     ['High availability', 'Active plus staging server (manual failover)', 'Several agents active at once, failover is automatic'],
@@ -454,7 +455,7 @@
   });
 
   // ---------- Hardening ----------
-  // Checks are the same ones hm360 runs (hardening\HardeningChecks.ps1). Changes are only made from the
+  // Checks are the same ones HeatMap 360 runs (hardening\HardeningChecks.ps1). Changes are only made from the
   // console with Invoke-Ad360Hardening.ps1, which previews, asks, journals and can roll back.
   state.hard = { filter: 'todo', open: {} };
   const HARD_STATUS = { pass: ['ok', 'In place'], fail: ['bad', 'Not in place'], warn: ['warn', 'Partly'], info: ['info', 'Review'], unknown: ['muted', 'Unknown'] };
@@ -467,7 +468,7 @@
     { key: 'pass', label: 'In place', test: (i) => i.status === 'pass' },
     { key: 'all', label: 'All', test: () => true },
   ];
-  const cmd = (t) => `<code class="cmd" title="Run in an elevated Windows PowerShell on APP01, in C:\\src\\ad360">${esc(t)}</code>`;
+  const cmd = (t) => `<code class="cmd" title="Run in an elevated Windows PowerShell on SYNC01, in C:\\src\\ad360">${esc(t)}</code>`;
   function hardItem(i) {
     const p = i.plan || {}, st = HARD_STATUS[i.status] || ['muted', i.status], rd = HARD_READY[i.readiness] || ['muted', i.readiness];
     const steps = arr(p.steps), machines = arr(i.machines), objects = arr(i.objects);
@@ -510,7 +511,7 @@
     const c = d.counts, items = arr(d.items);
     return `
       <h2>AD hardening</h2>
-      <p class="muted" style="margin-top:0">Each item is checked read-only every 15 minutes. hm360 owns these checks; ad360 owns applying them. Nothing here changes AD: changes are made one item at a time with <code>Invoke-Ad360Hardening.ps1</code> on APP01, which previews, asks before changing anything, keeps a journal and can roll back.</p>
+      <p class="muted" style="margin-top:0">Each item is checked read-only every 15 minutes. HeatMap 360 owns these checks; ad360 owns applying them. Nothing here changes AD: changes are made one item at a time with <code>Invoke-Ad360Hardening.ps1</code> on SYNC01, which previews, asks before changing anything, keeps a journal and can roll back.</p>
       <div class="grid">
         ${countTile('Not in place', c.fail, `${c.warn} partly · ${c.other} to review`)}
         ${countTile('In place', c.pass, `of ${items.length} items`)}
@@ -585,7 +586,7 @@
       <div class="card">
         <ol style="margin:0;padding-left:20px;line-height:1.7">
           <li><b>Only to change which OUs sync</b>, don't touch the rules. Run <b>Microsoft Entra Connect → Configure → Customize synchronization options</b> and tick or untick OUs on the "Domain and OU filtering" page.</li>
-          <li><b>To change attributes or filters</b>, open the <b>Synchronization Rules Editor</b> from the Start menu on APP01. You need to be in the ADSyncAdmins group.</li>
+          <li><b>To change attributes or filters</b>, open the <b>Synchronization Rules Editor</b> from the Start menu on SYNC01. You need to be in the ADSyncAdmins group.</li>
           <li><b>Never edit a default rule.</b> When you open one, the editor offers to <i>disable</i> it and make an editable copy. Upgrades overwrite default rules, so instead click <b>Add new rule</b> and give it a precedence <b>below 100</b> (for example 50). A low number wins over the defaults. Pick the connector, the object types, the link type (Join for attribute changes) and a scoping filter, then add only the transformations you need.</li>
           <li><b>To stop objects syncing</b>, the supported pattern is an <b>inbound</b> rule from <code>contoso.example</code> with a scoping filter that matches those objects and a constant flow <code>cloudFiltered = True</code>.</li>
           <li><b>Preview before it goes live.</b> While Connect is in staging mode, nothing is exported, so this is the safest time. After a rule change, run <code>Start-ADSyncSyncCycle -PolicyType Initial</code> in an elevated Windows PowerShell 5.1. Then check the <a href="#expected">Expected sync</a> page, or run <code>csexport</code>, to see what would change.</li>
@@ -647,7 +648,8 @@
         { h: 'Issuer', f: (x) => esc(x.issuer) }, { h: 'Key', f: (x) => esc(x.key) }, { h: '', f: (x) => weakPill(x.weak) }], pk, 'No certificate (PKINIT) logons found in the readable DC logs.')}`;
   }
   const VIEWS = { pqc: pqcView, overview, ad: adView, connect: connectView, cloud: cloudView, overlap: overlapView, expected: expectedView, rules: rulesView, compare: compareView, hardening: hardeningView,
-    start: () => window.Ad360NewHire.start(), setup: () => window.Ad360NewHire.setup(), feedback: () => window.Ad360NewHire.feedback() };
+    start: () => window.Ad360NewHire.start(), setup: () => window.Ad360NewHire.setup(), feedback: () => window.Ad360NewHire.feedback(),
+    gpo: () => window.Ad360GpoBaseline.page() };
 
   // ---------- data + chrome ----------
   const dotHtml = (p) => {

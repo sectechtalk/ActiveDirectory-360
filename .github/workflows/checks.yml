@@ -1,0 +1,53 @@
+# ad360's checks: offline tests and PSScriptAnalyzer. CodeScanner 360 is its own workflow (cs360.yml).
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  tests:
+    # tests/Test-Gpo.ps1: GPO parsers, YAML, precedence, diffs and the history repo. No AD, no network.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test-Gpo.ps1
+        shell: pwsh
+        run: ./tests/Test-Gpo.ps1
+  PSScriptAnalyzer:
+    # Fails on Error-level findings and parse errors. Warnings show as annotations on the PR but do not fail it yet
+    # (104 existing warnings on 2026-12-08); move 'Warning' into $blocking once they are cleaned up.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.24.0 -Scope CurrentUser -Force
+          "PowerShell $($PSVersionTable.PSVersion); PSScriptAnalyzer $((Get-Module PSScriptAnalyzer -ListAvailable).Version)"
+      - name: Invoke-ScriptAnalyzer
+        shell: pwsh
+        run: |
+          $r = @(Invoke-ScriptAnalyzer -Path . -Recurse -Settings ./PSScriptAnalyzerSettings.psd1)
+          $r | Format-Table Severity, RuleName, ScriptName, Line -AutoSize | Out-String -Width 300
+          foreach ($i in $r) {
+            $level = if ($i.Severity -in 'Error', 'ParseError') { 'error' } else { 'warning' }
+            $file = [IO.Path]::GetRelativePath($PWD, $i.ScriptPath)
+            Write-Host "::${level} file=$file,line=$($i.Line)::$($i.RuleName): $($i.Message -replace '[\r\n]+', ' ')"
+          }
+          $blocking = @('Error', 'ParseError')
+          $bad = @($r | Where-Object { "$($_.Severity)" -in $blocking })
+          "$($r.Count) finding(s), $($bad.Count) blocking"
+          if ($bad.Count) { exit 1 }

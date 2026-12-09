@@ -1,9 +1,9 @@
 ﻿<#
   AD hardening checks. READ-ONLY: nothing in this file changes AD, GPOs or any machine.
 
-  Ownership: detection belongs to hm360. This file is self-contained (Windows PowerShell 5.1, nothing to
-  install: no RSAT module) so hm360 can vendor it as-is. ad360 dot-sources the same file so its
-  remediation preview always shows the same "current vs target" that hm360 reports.
+  Ownership: detection belongs to HeatMap 360. This file is self-contained (Windows PowerShell 5.1, nothing to
+  install: no RSAT module) so HeatMap 360 can vendor it as-is. ad360 dot-sources the same file so its
+  remediation preview always shows the same "current vs target" that HeatMap 360 reports.
 
   No PowerShell remoting / WinRM. Everything is read over:
     - LDAP 389, signed and sealed, through System.DirectoryServices (-Server / -Credential)

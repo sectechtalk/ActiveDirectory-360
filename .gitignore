@@ -10,3 +10,4 @@ config.local.json
 *.pem
 *.key
 .env
+.cs360-out/

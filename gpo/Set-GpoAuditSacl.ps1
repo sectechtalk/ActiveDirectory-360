@@ -31,7 +31,7 @@
 .EXAMPLE
   .\gpo\Set-GpoAuditSacl.ps1 -Remove                  # take the audit entries out again
 .EXAMPLE
-  .\gpo\Set-GpoAuditSacl.ps1 -Server dc01.contoso.example -Credential (Get-Credential CONTOSO\adm-jdoe)
+  .\gpo\Set-GpoAuditSacl.ps1 -Server dc01.contoso.example -Credential (Get-Credential CONTOSO\adm-alex)
 #>
 [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
 param([switch]$Apply, [switch]$Remove, [switch]$EnableSubcategory, [string]$Server, [pscredential]$Credential)

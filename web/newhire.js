@@ -1,5 +1,5 @@
 'use strict';
-// NEW HIRE section (every 360 app opens its rail with the same NEW HIRE section: Start here, Project
+// NEW HIRE section (2026-12-05: every 360 app opens its rail with the same NEW HIRE section: Start here, Project
 // setup, Feature requests; "start new with this section and we'll fold existing content into it later").
 // Static pages: no data, no request. app.js puts them in its views as start, setup and feedback.
 window.Ad360NewHire = (() => {
@@ -17,7 +17,7 @@ window.Ad360NewHire = (() => {
     ['Check who owns what', `${link('overlap', 'Scope overlap')} shows the OUs both engines claim. ${link('expected', 'Expected sync')} says what should happen to each object.`],
     ['Read the hardening list', `${link('hardening', 'Hardening')} lists each AD hardening item, its current state, and what would change. Nothing on that page changes AD.`],
     ['Set up your copy', `${link('setup', 'Project setup')} says how ad360 runs, the update command and what each part needs.`],
-    ['Ask for something', `${link('feedback', 'Feature requests')} files a ticket in r360 with Active Directory 360 already picked.`],
+    ['Ask for something', `${link('feedback', 'Feature requests')} files a ticket in Remediation 360 with Active Directory 360 already picked.`],
   ];
   // [section, what it is for]
   const SECTIONS = [
@@ -27,10 +27,10 @@ window.Ad360NewHire = (() => {
   ];
   const WORDS = 'forest, domain, domain controller (DC), FSMO, replication, OU, SYSVOL, GPO, Entra Connect Sync, Entra Cloud Sync, connector space, staging mode, provisioning job, quarantine, Tier 0, krbtgt, LAPS.';
 
-  // [to do this, run this]: Windows PowerShell 5.1, elevated, on APP01 (the Connect Sync and Cloud Sync agent server).
+  // [to do this, run this]: Windows PowerShell 5.1, elevated, on SYNC01 (the Connect Sync and Cloud Sync agent server).
   const RUN = [
     ['Start it', cmd('cd C:\\src\\ad360; .\\Start-Ad360.ps1 -SignIn')],
-    ['Open it', 'http://localhost:8360 on APP01. From the lab network: http://app01.contoso.example:8360 (network mode, Windows sign-in, Domain Admins only).'],
+    ['Open it', 'http://localhost:8360 on SYNC01. From the lab network: http://sync01.contoso.example:8360 (network mode, Windows sign-in, Domain Admins only).'],
     ['After a merge', `Press Ctrl+C in the ad360 window, then ${cmd('cd C:\\src\\ad360; git pull; .\\Start-Ad360.ps1 -SignIn')}`],
     ['Collect once, no web server', cmd('.\\Invoke-Ad360Collect.ps1')],
     ['List hardening items (read-only)', cmd('.\\Invoke-Ad360Hardening.ps1')],
@@ -60,7 +60,7 @@ window.Ad360NewHire = (() => {
 
   function setup() {
     return `<h2>Run it</h2>
-      <p class="muted">ad360 runs on APP01, the Connect Sync and Cloud Sync agent server, in an elevated Windows PowerShell 5.1 window. The collectors run every 60 seconds and the page refreshes every 5.</p>
+      <p class="muted">ad360 runs on SYNC01, the Connect Sync and Cloud Sync agent server, in an elevated Windows PowerShell 5.1 window. The collectors run every 60 seconds and the page refreshes every 5.</p>
       ${table(['To do this', 'Run this'], RUN)}
       <h2>What each part needs</h2>
       ${table(['Part', 'Needs'], NEEDS)}
@@ -69,9 +69,9 @@ window.Ad360NewHire = (() => {
 
   function feedback() {
     return `<div class="card">
-        <p style="margin-top:0">Ask for a feature or report a bug in ad360. This opens r360's ticket form in a new tab with <b>Active Directory 360</b> already picked. It is filed as an R360-CHG change request with your own sign-in; no role or PIM is needed.</p>
-        <p><a class="btn" href="${FEEDBACK_URL}" target="_blank" rel="noopener">Open the r360 ticket form</a></p>
-        <p class="note" style="margin-bottom:0">r360 runs at localhost:3660, so open this from a browser on the r360 server.</p>
+        <p style="margin-top:0">Ask for a feature or report a bug in ad360. This opens Remediation 360's ticket form in a new tab with <b>Active Directory 360</b> already picked. It is filed as a Remediation 360 change request with your own sign-in; no role or PIM is needed.</p>
+        <p><a class="btn" href="${FEEDBACK_URL}" target="_blank" rel="noopener">Open the Remediation 360 ticket form</a></p>
+        <p class="note" style="margin-bottom:0">Remediation 360 runs at localhost:3660 on its host, so open this from a browser there.</p>
       </div>`;
   }
 
