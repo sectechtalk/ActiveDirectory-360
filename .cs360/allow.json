@@ -1,0 +1,10 @@
+{
+  "allow": [
+    {
+      "tool": "gitleaks",
+      "fingerprint": "c26e4bfdbf4d782f7d3615a2deb38a49ecaccd05:tests/Test-Gpo.ps1:generic-api-key:140",
+      "reason": "Not a secret: Microsoft's published example Group Policy Preferences cpassword (MS14-025) in a test, in the first hand-cleaned public commit; later commits build it at run time",
+      "until": "2027-06-07"
+    }
+  ]
+}
